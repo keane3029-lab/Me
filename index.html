@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoidRun Systems | Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0d0e12;
+            --container-bg: #151821;
+            --accent-color: #00ff66;
+            --text-main: #e2e8f0;
+            --text-muted: #8892b0;
+            --border-color: #232936;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Terminal Header Window Controls */
+        .terminal-header {
+            background: #1e2230;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            margin-right: 20px;
+        }
+
+        .btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .btn-red { background: #ff5f56; }
+        .btn-yellow { background: #ffbd2e; }
+        .btn-green { background: #27c93f; }
+
+        .title-bar {
+            color: var(--text-muted);
+            font-size: 14px;
+            flex-grow: 1;
+            text-align: center;
+            margin-right: 50px;
+        }
+
+        /* Profile Section */
+        .profile-hero {
+            padding: 40px 30px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, rgba(0,255,102,0.03) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .profile-hero h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .profile-hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .ascii-art {
+            color: var(--accent-color);
+            font-size: 8px;
+            white-space: pre;
+            line-height: 1;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            background: #12151c;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            border-right: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.02);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--container-bg);
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* Content Area */
+        .content-section {
+            padding: 30px;
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Project Cards */
+        .project-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #1a1e2a;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 11px;
+            background: rgba(0, 255, 102, 0.1);
+            color: var(--accent-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+        }
+
+        .tag.school {
+            background: rgba(255, 189, 46, 0.1);
+            color: #ffbd2e;
+            border: 1px solid rgba(255, 189, 46, 0.2);
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 600px) {
+            .profile-hero h1 { font-size: 1.8rem; }
+            .tabs { flex-direction: row; }
+            .tab-btn { padding: 12px 15px; font-size: 12px; flex-grow: 1; text-align: center; }
+            .content-section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Window Header -->
+    <div class="terminal-header">
+        <div class="buttons">
+            <div class="btn btn-red"></div>
+            <div class="btn btn-yellow"></div>
+            <div class="btn btn-green"></div>
+        </div>
+        <div class="title-bar">voidrun@system:~</div>
+    </div>
+
+    <!-- Hero / Profile Intro -->
+    <section class="profile-hero">
+        <div class="ascii-art">
+ _   _  _____  _____ ______ ______  _   _ _   _ 
+| | | ||  _  ||_   _||  _  \| ___ \| | | | \ | |
+| | | || | | |  | |  | | | || |_/ /| | | |  \| |
+| | | || | | |  | |  | | | ||    / | | | | . ` |
+\ \_/ /\ \_/ / _| |_ | |/ / | |\ \ | |_| | |\  |
+ \___/  \___/  \___/ |___/  \_| \_| \___/\_| \_/
+        </div>
+        <h1>VoidRun Systems</h1>
+        <p>Developer & Designer | Building web apps, interactive mockups, and stickman parkour games.</p>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('live')">Live Sites</button>
+        <button class="tab-btn" onclick="switchTab('apps')">Web Apps & Tools</button>
+        <button class="tab-btn" onclick="switchTab('games')">Games</button>
+        <button class="tab-btn" onclick="switchTab('school')">School Work</button>
+    </nav>
+
+    <!-- TAB 1: Live Sites -->
+    <div id="live" class="content-section active">
+        <div class="project-list">
+            <div class="project-card">
+                <div class="project-title">
+                    <span>ScamBuster PH</span>
+                    <div class="project-tags">
+                        <span class="tag">Anti-Scam Org</span>
+                        <span class="tag">Formspree</span>
+                        <span class="tag">Indexed</span>
+                    </div>
+                </div>
+                <p class="project-desc">An anti-scam organization site serving the community. Features a working scam reporting form via Formspree, security verification via Google reCAPTCHA, Search Console optimizations, and an integrated Ko-fi donation page.</p>
+                <div class="project-links">
+                    <a href="https://scambuster-ph.github.io/scambuster-ph/" target="_blank">Visit Site &rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">
+                    <span>VoidRun Systems / Bro Is NOT Tuff</span>
+                    <div class="project-tags">
+                        <span class="tag">Hacker Terminal Theme</span>
+                        <span class="tag">Web Audio API</span>
+                        <span class="tag">AI Assisted</span>
+                    </div>
+                </div>
+                <p class="project-desc">A unique, hacker-terminal-styled interactive landing page documenting the Carl saga. Features discoverable easter egg terminal commands, a custom audio generator powered by the Web Audio API for retro chiptunes, and development collaboration credits to Claude and Gemini.</p>
+                <div class="project-links">
+                    <a href="https://keane3029-lab.github.io/bro-is-not-tuff/" target="_blank">Launch Terminal &rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">
+                    <span>Void Run (Original)</span>
+                    <div class="project-tags">
+                        <span class="tag">Endless Runner</span>
+                        <span class="tag">Horror</span>
+                    </div>
+                </div>
+                <p class="project-desc">The original stickman horror endless runner game that started the journey. Fully functional and available on multiple web distribution channels.</p>
+                <div class="project-links">
+                    <a href="https://github.com" target="_blank" style="margin-right: 15px;">GitHub Pages &rarr;</a>
+                    <a href="https://itch.io" target="_blank">Play on itch.io &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: Web Apps & Tools -->
+    <div id="apps" class="content-section">
+        <div class="project-list">
+            <div class="project-card">
+                <div class="project-title">
+                    <span>CODEPLAY</span>
+                    <div class="project-tags">
+                        <span class="tag">Code Editor</span>
+                        <span class="tag">Vanilla JS</span>
+                    </div>
+                </div>
+                <p class="project-desc">A browser-based dynamic code editor featuring real-time preview rendering, custom theme switching capabilities, and a reliable automated storage engine. Built strictly using pure HTML, CSS, and modern vanilla JavaScript.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">
+                    <span>STICK ZONE</span>
+                    <div class="project-tags">
+                        <span class="tag">Game Hub</span>
+                    </div>
+                </div>
+                <p class="project-desc">A centralized web portal and dashboard acting as a dedicated launcher hub for three distinct custom games, including the flagship Void Run series.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">
+                    <span>AndfreeOS HTML Mockup</span>
+                    <div class="project-tags">
+                        <span class="tag">Concept UI</span>
+                        <span class="tag">Interactive</span>
+                    </div>
+                </div>
+                <p class="project-desc">An interactive simulation environment showcasing an experimental custom operating system concept. Fully populated with seven functional system applications tailored around real ongoing software projects and directory contacts.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: Games -->
+    <div id="games" class="content-section">
+        <div class="project-list">
+            <div class="project-card">
+                <div class="project-title">
+                    <span>Void Run 2</span>
+                    <div class="project-tags">
+                        <span class="tag">HTML5 / JS</span>
+                        <span class="tag">Mobile Optimized</span>
+                    </div>
+                </div>
+                <p class="project-desc">An active sequel featuring an immersive, high-intensity endless parkour runner loop with a unified stickman design aesthetic. Fully responsive and built with responsive touch/tap controls and active landscape display locking mechanics.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">
+                    <span>Collaborative Stickman Parkour Runner</span>
+                    <div class="project-tags">
+                        <span class="tag">Joint AI Dev</span>
+                        <span class="tag">Physics Engine</span>
+                    </div>
+                </div>
+                <p class="project-desc">A high-performance dynamic platformer built using collaborative dual-AI workflows. Features an intuitive visual interface and asset renderer built by Gemini paired with an advanced particle and physics simulation module built by Claude.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: School Work -->
+    <div id="school" class="content-section">
+        <div class="project-list">
+            <div class="project-card">
+                <div class="project-title">
+                    <span>Grammar Quiz Applications</span>
+                    <div class="project-tags">
+                        <span class="tag school">Academic Project</span>
+                        <span class="tag">HTML/JS Bundle</span>
+                    </div>
+                </div>
+                <p class="project-desc">A suite of interactive standalone grammar parsing and quiz evaluation builds. Developed locally for academic applications to track syntax rules and score metrics.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 VoidRun Systems. Built with raw code & ingenuity.</p>
+    </footer>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(section => section.classList.remove('active'));
+
+        // Deactivate all tab buttons
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // Show selected section
+        document.getElementById(tabId).classList.add('active');
+
+        // Activate clicked button
+        const clickedBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(tabId));
+        if (clickedBtn) clickedBtn.classList.add('active');
+    }
+</script>
+</body>
+</html>
